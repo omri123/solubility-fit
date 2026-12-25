@@ -1,0 +1,27 @@
+{
+  "name": "solubility-fit",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "e2e": "playwright test",
+    "stress": "vitest run --config vitest.stress.config.ts",
+    "fetch-data": "node scripts/fetch-data.mjs",
+    "publish-site": "node scripts/publish.mjs"
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

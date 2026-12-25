@@ -1,0 +1,59 @@
+:root { color-scheme: light; --ink: #1d2126; --soft: #59616b; --line: #d6dbe1; --accent: #174f8f; --bg: #f4f6f8; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 78rem; padding: 0 1rem; }
+h1 { margin: 0; font-size: 1.7rem; }
+h2 { margin: 0 0 .6rem; font-size: 1.25rem; }
+h3 { margin: 1.2rem 0 .4rem; font-size: 1.03rem; }
+header { padding: 1.4rem 0 .6rem; }
+header p { margin: .3rem 0 .5rem; max-width: 46rem; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+a { color: var(--accent); }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.2rem; margin: 0 0 1rem; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr); gap: 1.4rem; margin-top: .7rem; }
+.options label { display: block; margin-bottom: .7rem; }
+.options select, .options input { display: block; width: 100%; margin-top: .15rem; }
+textarea { width: 100%; font: .87rem/1.45 ui-monospace, Consolas, monospace; white-space: pre; overflow: auto; margin-top: .15rem; }
+textarea, select, input:not([type]), input[inputmode] { border: 1px solid #8a949f; border-radius: 5px; padding: .4rem .5rem; background: #fff; color: inherit; }
+select, input { font: inherit; }
+button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 5px; padding: .4rem .8rem; cursor: pointer; }
+button.small { background: #fff; color: var(--accent); padding: .15rem .6rem; font-size: .9rem; }
+button:hover { filter: brightness(.94); }
+:focus-visible { outline: 3px solid #f2a600; outline-offset: 1px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin: .5rem 0; }
+.samples { border-top: 1px solid var(--line); padding-top: .8rem; gap: .4rem .5rem; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; padding: .4rem .8rem; margin: 0 0 .7rem; }
+fieldset.row { border: 0; padding: 0; }
+legend { font-weight: 600; padding: 0; }
+.file input { max-width: 16rem; }
+.hint { color: var(--soft); font-size: .9rem; margin: .35rem 0; }
+.error { color: #9d1c1c; }
+.error ul, ul { margin: .3rem 0; padding-left: 1.3rem; }
+.warn { border-left: 4px solid #f2a600; padding: .3rem .6rem .3rem 1.6rem; background: #fffaf0; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 1.2rem 1.6rem; }
+.chart { margin: 0; min-width: 0; }
+.chart figcaption { font-weight: 600; font-size: .95rem; margin-bottom: .3rem; min-height: 2.8em; }
+.chart-box { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; }
+.tip { position: absolute; transform: translate(-50%, calc(-100% - 12px)); background: #fff; border: 1px solid #8a949f; border-radius: 5px; padding: .2rem .5rem; font-size: .85rem; pointer-events: none; white-space: nowrap; box-shadow: 0 2px 6px #0002; z-index: 2; }
+.tip strong, .tip span { display: block; }
+.tip i { display: inline-block; width: 14px; height: 3px; margin-right: .4rem; vertical-align: middle; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .25rem .7rem; text-align: right; white-space: nowrap; border-bottom: 1px solid #e6e9ed; }
+thead th { border-bottom: 2px solid #8a949f; }
+th:first-child { text-align: left; }
+tbody th { font-weight: 500; }
+#methods p, #methods li, #methods-text { max-width: 50rem; }
+#methods li { overflow-wrap: anywhere; }
+footer { color: var(--soft); font-size: .9rem; padding-bottom: 2rem; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+@media print {
+  :root, body { background: #fff; font-size: 10pt; max-width: none; }
+  .no-print, #methods { display: none !important; }
+  .panel { border: 0; padding: 0; }
+  .chart, tr { break-inside: avoid; }
+  .charts { grid-template-columns: 1fr 1fr; }
+  .scroll { overflow: visible; }
+  table { font-size: 7.5pt; }
+  th, td { padding: .1rem .3rem; white-space: normal; }
+}
